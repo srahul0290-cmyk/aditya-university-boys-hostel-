@@ -1,0 +1,13 @@
+-- ==============================================================================
+-- Migration 0003 (Optional): pg_cron SLA Auto-Escalation Schedule
+-- Run in Supabase SQL Editor after enabling the pg_cron extension.
+-- Alternative: Use Vercel Cron or GitHub Actions calling POST /api/cron/escalate.
+-- ==============================================================================
+
+-- create extension if not exists pg_cron;
+--
+-- select cron.schedule(
+--   'aditya-hostel-sla-escalation',
+--   '*/15 * * * *', -- every 15 minutes
+--   $$ select public.escalate_overdue_complaints(); $$
+-- );

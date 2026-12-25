@@ -1,0 +1,122 @@
+@import "tailwindcss";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-navy: var(--navy);
+  --color-navy-light: var(--navy-light);
+  --color-orange-accent: var(--orange-accent);
+  --color-orange-accent-hover: var(--orange-accent-hover);
+  --color-success: var(--success);
+  --color-warning: var(--warning);
+  --font-sans: var(--font-inter), "Inter", ui-sans-serif, system-ui, sans-serif;
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+}
+
+:root {
+  --radius: 0.625rem;
+  --background: #f8fafc;
+  --foreground: #0b1f3a;
+  --card: #ffffff;
+  --card-foreground: #0b1f3a;
+  --popover: #ffffff;
+  --popover-foreground: #0b1f3a;
+  --primary: #0b1f3a;
+  --primary-foreground: #ffffff;
+  --secondary: #eef2f7;
+  --secondary-foreground: #0b1f3a;
+  --muted: #f1f5f9;
+  --muted-foreground: #52637a;
+  --accent: #fff3ec;
+  --accent-foreground: #c2410c;
+  --destructive: #dc2626;
+  --destructive-foreground: #ffffff;
+  --border: #e2e8f0;
+  --input: #cbd5e1;
+  --ring: #f26522;
+  --navy: #0b1f3a;
+  --navy-light: #16335b;
+  --orange-accent: #f26522;
+  --orange-accent-hover: #d95414;
+  --success: #15803d;
+  --warning: #b45309;
+}
+
+.dark {
+  --background: #07111f;
+  --foreground: #f1f5f9;
+  --card: #0e1d33;
+  --card-foreground: #f1f5f9;
+  --popover: #0e1d33;
+  --popover-foreground: #f1f5f9;
+  --primary: #f26522;
+  --primary-foreground: #ffffff;
+  --secondary: #162a48;
+  --secondary-foreground: #f1f5f9;
+  --muted: #13253f;
+  --muted-foreground: #94a3b8;
+  --accent: #261b17;
+  --accent-foreground: #fb923c;
+  --destructive: #ef4444;
+  --destructive-foreground: #ffffff;
+  --border: #1e3556;
+  --input: #27446d;
+  --ring: #f97316;
+  --navy: #0b1f3a;
+  --navy-light: #1b3b66;
+  --orange-accent: #f97316;
+  --orange-accent-hover: #ea580c;
+  --success: #22c55e;
+  --warning: #f59e0b;
+}
+
+* {
+  border-color: var(--border);
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background-color: var(--background);
+  color: var(--foreground);
+  font-feature-settings: "rlig" 1, "calt" 1;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Clear accessible keyboard focus indicator */
+:focus-visible {
+  outline: 2px solid var(--ring);
+  outline-offset: 2px;
+}
+
+/* Subtle institutional grid background for hero */
+.bg-navy-grid {
+  background-image:
+    linear-gradient(to right, rgba(255, 255, 255, 0.05) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(255, 255, 255, 0.05) 1px, transparent 1px);
+  background-size: 40px 40px;
+}

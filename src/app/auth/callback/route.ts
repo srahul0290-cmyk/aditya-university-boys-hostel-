@@ -1,0 +1,19 @@
+import { NextResponse } from "next/server";
+import { createClient as createSupabaseServer } from "@/lib/supabase/server";
+import { safeRedirectPath } from "@/lib/utils";
+
+export async function GET(request: Request) {
+  const { searchParams, origin } = new URL(request.url);
+  const code = searchParams.get("code");
+  const next = safeRedirectPath(searchParams.get("next"), "/student");
+
+  if (code) {
+    const supabase = await createSupabaseServer();
+    const { error } = await supabase.auth.exchangeCodeForSession(code);
+    if (!error) {
+      return NextResponse.redirect(`${origin}${next}`);
+    }
+  }
+
+  return NextResponse.redirect(`${origin}/login?error=auth_callback_failed`);
+}
